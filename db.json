@@ -1,0 +1,34 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "Apprendre React",
+      "content": "Introduction à React"
+    },
+    {
+      "id": "2",
+      "title": "Axios et JSON Server",
+      "content": "Connexion API locale"
+    },
+    {
+      "id": "918b",
+      "title": "Axios et JSON Server 2",
+      "content": "Connexion API locale 2"
+    },
+    {
+      "id": "8c2c",
+      "title": "Apprendre React 0",
+      "content": "Introduction à React 0"
+    },
+    {
+      "title": "une modification",
+      "content": "tata modifieej",
+      "id": "5842"
+    },
+    {
+      "id": "d553",
+      "title": "shdlkfsdakll",
+      "content": "jlsdkjfds"
+    }
+  ]
+}
