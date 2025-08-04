@@ -6,6 +6,7 @@ function App() {
 
   const [formData, setFormData] = useState({ title: "", content: "" });
   const [editId, setEditId] = useState(null);
+  const [show, setShow] = useState(false);
 
   const handleSubmit = () => {
     if (!formData.title || !formData.content) {
@@ -21,9 +22,15 @@ function App() {
     setFormData({ title: "", content: "" });
   };
 
-  const handleEdit = (post) => {
+
+
+  const handleEdit = (post, show = false) => {
+    if (!show) {
+      setEditId(post.id);
+    }
+    setShow(show);
     setFormData({ title: post.title, content: post.content });
-    setEditId(post.id);
+
   };
 
   return (
@@ -39,6 +46,7 @@ function App() {
           type="text"
           placeholder="Titre"
           value={formData.title}
+          disabled={show}
           onChange={(e) =>
             setFormData({ ...formData, title: e.target.value })
           }
@@ -47,13 +55,14 @@ function App() {
           type="text"
           placeholder="Contenu"
           value={formData.content}
+          disabled={show}
           onChange={(e) =>
             setFormData({ ...formData, content: e.target.value })
           }
         />
-        <button onClick={handleSubmit}>
+        {!show && <button onClick={handleSubmit}>
           {editId ? "Mettre à jour" : "Ajouter"}
-        </button>
+        </button>}
         {editId && (
           <button
             onClick={() => {
@@ -71,6 +80,7 @@ function App() {
         {posts.map((post) => (
           <li key={post.id}>
             <strong>{post.title}</strong> - {post.content}{" "}
+            <button onClick={() => handleEdit(post, true)}> Details</button>
             <button onClick={() => handleEdit(post)}>✏️ Modifier</button>
             <button onClick={() => removePost(post.id)}>🗑 Supprimer</button>
           </li>

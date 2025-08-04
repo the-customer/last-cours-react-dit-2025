@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getPosts, createPost, updatePost, deletePost } from "../api";
+import { getPosts, createPost, updatePost, deletePost, getPost } from "../api";
 
 export default function usePosts() {
   const [posts, setPosts] = useState([]);
@@ -19,6 +19,20 @@ export default function usePosts() {
       setLoading(false);
     }
   };
+
+  //get post by id
+  const getPostById = async (id) => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await getPost(id);
+      setPosts(res.data);
+    } catch {
+      setError("Erreur lors du chargement des données");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   // Ajouter un post
   const addPost = async (data) => {
@@ -55,5 +69,5 @@ export default function usePosts() {
   }, []);
 
 
-  return { posts, loading, error, fetchPosts, addPost, editPost, removePost };
+  return { posts, loading, error, fetchPosts, addPost, editPost, removePost, getPostById };
 }
